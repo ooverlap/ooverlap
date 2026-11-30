@@ -29,17 +29,16 @@ case "$COLLECTIVE_ARG" in
     ;;
 esac
 
-# Match the unrestricted settings in run_external_p2p_bandwidth_latency.sh.
 case "$WORLD_SIZE" in
   2)
     DEVICES="0,1"
-    DEFAULT_OOVERLAP_CTAS="8"
-    DEFAULT_MAX_CTAS_PER_REDUCE_TASK="8"
+    DEFAULT_OOVERLAP_CTAS="16"
+    DEFAULT_MAX_CTAS_PER_REDUCE_TASK="16"
     ;;
   4)
     DEVICES="0,1,2,3"
-    DEFAULT_OOVERLAP_CTAS="1"
-    DEFAULT_MAX_CTAS_PER_REDUCE_TASK="1"
+    DEFAULT_OOVERLAP_CTAS="18"
+    DEFAULT_MAX_CTAS_PER_REDUCE_TASK="6"
     ;;
   *)
     usage
@@ -66,7 +65,7 @@ SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd -- "$SCRIPT_DIR/.." && pwd)"
 DRIVER="$REPO_ROOT/test/test_external_p2p_collective.py"
 ANALYZER="$REPO_ROOT/tool/nsys_sm_usage.py"
-TUNING_POLICY="$REPO_ROOT/results/policies/tp4_policy.json"
+TUNING_POLICY="${OOVERLAP_TUNING_POLICY:-$REPO_ROOT/results/policies/tp${WORLD_SIZE}_policy.json}"
 PYTHON_BIN="${PYTHON_BIN:-python}"
 ITERS="${ITERS:-1000}"
 WARMUP="${WARMUP:-100}"
